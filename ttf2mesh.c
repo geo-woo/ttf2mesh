@@ -636,16 +636,25 @@ static __inline uint64_t big64toh(uint64_t x)
 
 static uint32_t ttf_checksum(const void *data, int size)
 {
-    uint32_t *ptr;
+    const uint8_t *ptr;
     uint32_t sum;
+    uint32_t word;
     sum = 0;
-    ptr = (uint32_t *)data;
-    while (size > 0)
+    ptr = (const uint8_t *)data;
+    while (size >= 4)
     {
-        sum += big32toh(*ptr++);
+        memcpy(&word, ptr, 4);
+        sum += big32toh(word);
+        ptr += 4;
         size -= 4;
     }
-    return sum;
+    if (size > 0)
+    {
+        word = 0;
+        memcpy(&word, ptr, size);
+        sum += big32toh(word);
+    }
+    return sum;""
 }
 
 #define check(cond, code) \
