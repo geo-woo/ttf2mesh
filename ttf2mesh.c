@@ -654,7 +654,7 @@ static uint32_t ttf_checksum(const void *data, int size)
         memcpy(&word, ptr, size);
         sum += big32toh(word);
     }
-    return sum;""
+    return sum;
 }
 
 #define check(cond, code) \
